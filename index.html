@@ -1,0 +1,949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Health Ed App: Family Relationships</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&family=Tinos:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Tinos', serif; /* Default to English font */
+        }
+        .font-thai {
+            font-family: 'Sarabun', sans-serif;
+        }
+        .slide-content {
+            min-height: 450px;
+        }
+        .btn {
+            transition: all 0.3s ease;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .nav-btn {
+            width: 100px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.5);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border: 1px solid #888;
+            width: 80%;
+            max-width: 600px;
+            border-radius: 10px;
+        }
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .apa-box {
+            background-color: #f5f5f5;
+            border-left: 4px solid #007bff;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-family: monospace;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        #assignment-workspace table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        #assignment-workspace th, #assignment-workspace td {
+            border: 1px solid #ccc;
+            padding: 8px;
+            text-align: left;
+        }
+        #assignment-workspace th {
+            background-color: #f2f2f2;
+        }
+        #assignment-workspace .table-note {
+            font-size: 0.9em;
+            margin-bottom: 1rem;
+        }
+        #assignment-workspace .figure-container {
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        #assignment-workspace .figure-caption {
+            font-style: italic;
+            margin-top: 0.5rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 text-gray-800">
+
+    <div id="app-container" class="container mx-auto p-4 max-w-5xl">
+
+        <!-- Header -->
+        <header id="app-header" class="bg-indigo-800 text-white p-4 rounded-lg shadow-lg text-center mb-4">
+            <h1 class="text-2xl md:text-3xl font-bold" data-en="Unit 4: Building up Relationships in the Family" data-th="หน่วยที่ 4: การสร้างเสริมสัมพันธภาพในครอบครัว">Unit 4: Building up Relationships in the Family</h1>
+            <p class="text-sm md:text-base" data-en="SMBP, CHS, Phitsanulok, Thailand, 65000" data-th="โรงเรียนสาธิตมหาวิทยาลัยราชภัฏพิบูลสงคราม, จังหวัดพิษณโลก, 65000">SMBP, CHS, Phitsanulok, Thailand, 65000</p>
+            <p class="text-sm md:text-base" data-en="Teacher: MD Showket Hasan" data-th="ครู: เอ็มดี โชเกียรติ ฮาซัน">Teacher: MD Showket Hasan</p>
+            <p class="text-sm md:text-base" data-en="Final, Term 1, 2025" data-th="ปลายภาคเรียนที่ 1 ปีการศึกษา 2568">Final, Term 1, 2025</p>
+        </header>
+
+        <!-- Student Info -->
+        <div id="student-info" class="bg-white p-4 rounded-lg shadow-md mb-4 flex flex-wrap gap-4 items-center justify-between">
+            <div class="flex-grow">
+                <label for="studentName" class="font-bold" data-en="Student Name:" data-th="ชื่อนักเรียน:">Student Name:</label>
+                <input type="text" id="studentName" class="border p-2 rounded w-full" placeholder="Enter your name">
+            </div>
+            <div class="flex-grow">
+                <label for="studentNumber" class="font-bold" data-en="Number:" data-th="เลขที่:">Number:</label>
+                <input type="number" id="studentNumber" class="border p-2 rounded w-full" placeholder="Your number">
+            </div>
+            <div class="flex-grow">
+                <label for="studentGrade" class="font-bold" data-en="Grade:" data-th="ชั้น:">Grade:</label>
+                <input type="text" id="studentGrade" class="border p-2 rounded w-full" placeholder="Your grade">
+            </div>
+            <div class="flex items-center">
+                <label for="language-toggle" class="mr-2 font-bold" data-en="Language:" data-th="ภาษา:">Language:</label>
+                <select id="language-toggle" class="border p-2 rounded">
+                    <option value="en">English</option>
+                    <option value="th">ไทย</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <main id="main-content" class="bg-white p-6 rounded-lg shadow-md">
+            <!-- Content will be dynamically inserted here -->
+        </main>
+
+        <!-- Navigation -->
+        <nav id="navigation" class="flex justify-between items-center mt-4">
+            <button id="prev-btn" class="btn bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg nav-btn" data-en="Back" data-th="ย้อนกลับ">Back</button>
+            <span id="page-indicator" class="font-bold text-lg"></span>
+            <button id="next-btn" class="btn bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-2 px-4 rounded-lg nav-btn" data-en="Next" data-th="ถัดไป">Next</button>
+        </nav>
+
+        <!-- Modal -->
+        <div id="reportModal" class="modal">
+            <div class="modal-content" id="modal-content-area">
+                <!-- Content will be injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const content = {};
+
+        // --- APPLICATION STATE ---
+        let currentSectionIndex = 0;
+        let currentSlideIndex = 0; // For presentation
+        let language = 'en';
+        const userAnswers = {
+            quiz: {},
+            questionnaire: {}
+        };
+        let quizScore = 0;
+
+        // --- DOM ELEMENTS ---
+        const mainContent = document.getElementById('main-content');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const pageIndicator = document.getElementById('page-indicator');
+        const languageToggle = document.getElementById('language-toggle');
+        const reportModal = document.getElementById('reportModal');
+        const modalContentArea = document.getElementById('modal-content-area');
+
+
+        // --- CONTENT DATA (Populated) ---
+        content.sections = [
+            { type: 'presentation', title: { en: 'Presentation', th: 'การนำเสนอ' } },
+            { type: 'simulation', title: { en: 'Simulation', th: 'การจำลองสถานการณ์' } },
+            { type: 'quiz', title: { en: 'Pop Quiz', th: 'แบบทดสอบ' } },
+            { type: 'assignment', title: { en: 'Assignment', th: 'ชิ้นงาน' } },
+            { type: 'questionnaire', title: { en: 'Attitude Questionnaire', th: 'แบบสอบถามทัศนคติ' } },
+            { type: 'reflection', title: { en: 'Reflection', th: 'การสะท้อนผล' } },
+            { type: 'report', title: { en: 'Grading Report', th: 'รายงานผล' } }
+        ];
+
+        content.presentation = [
+            // Slide 1
+            {
+                heading: { en: "Welcome to Unit 4!", th: "ยินดีต้อนรับสู่หน่วยที่ 4!" },
+                subheading: { en: "Building Strong Family Bonds", th: "การสร้างสายใยรักในครอบครัว" },
+                points: [
+                    { en: "Family is the foundation of our lives.", th: "ครอบครัวคือรากฐานของชีวิต" },
+                    { en: "It's normal to have conflicts, but we can learn to solve them.", th: "เป็นเรื่องปกติที่จะมีความขัดแย้ง แต่เราสามารถเรียนรู้ที่จะแก้ไขได้" },
+                    { en: "This unit will teach us how to build a happy and warm-hearted family.", th: "หน่วยนี้จะสอนวิธีสร้างครอบครัวที่มีความสุขและอบอุ่น" }
+                ],
+                diagram: "👨‍👩‍👧‍👦❤️🏡"
+            },
+            // Slide 2
+            {
+                heading: { en: "What is a Relationship?", th: "สัมพันธภาพคืออะไร?" },
+                subheading: { en: "The Core of Connection", th: "แก่นแท้ของการเชื่อมต่อ" },
+                points: [
+                    { en: "A relationship is the condition of relations with another person.", th: "สัมพันธภาพคือสภาวะความสัมพันธ์กับบุคคลอื่น" },
+                    { en: "It can be between two people or many people.", th: "อาจเป็นระหว่างคนสองคนหรือหลายคนก็ได้" },
+                    { en: "Good relationships involve being happy, having good feelings, and wanting to be together.", th: "สัมพันธภาพที่ดีเกี่ยวข้องกับการมีความสุข ความรู้สึกที่ดี และความต้องการที่จะอยู่ร่วมกัน" }
+                ],
+                diagram: "🤝😊"
+            },
+            // Slide 3
+            {
+                heading: { en: "The Blueprint for Harmony", th: "พิมพ์เขียวสู่ความปรองดอง" },
+                subheading: { en: "Principles of Building Relationships", th: "หลักการสร้างสัมพันธภาพ" },
+                points: [
+                    { en: "Be positive and supportive.", th: "คิดบวกและให้การสนับสนุน" },
+                    { en: "Respect one another's rights.", th: "เคารพสิทธิของกันและกัน" },
+                    { en: "Be open to praise and comments.", th: "เปิดใจรับคำชมและคำติชม" },
+                    { en: "Learn to trust other people.", th: "เรียนรู้ที่จะไว้วางใจผู้อื่น" }
+                ],
+                diagram: "👍🤝💬"
+            },
+            // Slide 4
+            {
+                heading: { en: "More Keys to Success", th: "กุญแจสู่ความสำเร็จเพิ่มเติม" },
+                subheading: { en: "More Principles of Building Relationships", th: "หลักการสร้างสัมพันธภาพ (ต่อ)" },
+                points: [
+                    { en: "Be responsible for your duties.", th: "รับผิดชอบต่อหน้าที่ของตนเอง" },
+                    { en: "Be reasonable and cooperative.", th: "มีเหตุผลและให้ความร่วมมือ" },
+                    { en: "Take care of others and be humble.", th: "ดูแลเอาใจใส่ผู้อื่นและอ่อนน้อมถ่อมตน" }
+                ],
+                diagram: "✅🤲🤗"
+            },
+            // Slide 5
+            {
+                heading: { en: "The Family Circle", th: "วงจรครอบครัว" },
+                subheading: { en: "What Makes a Family Relationship?", th: "อะไรทำให้เกิดสัมพันธภาพในครอบครัว?" },
+                points: [
+                    { en: "Relationships between father, mother, children, and relatives.", th: "ความสัมพันธ์ระหว่างพ่อ แม่ ลูก และญาติ" },
+                    { en: "People interacting and carrying out duties properly.", th: "ผู้คนมีปฏิสัมพันธ์และปฏิบัติหน้าที่อย่างเหมาะสม" },
+                    { en: "The goal is a warm-hearted and happy family.", th: "เป้าหมายคือครอบครัวที่อบอุ่นและมีความสุข" }
+                ],
+                diagram: "👨‍👩‍👧‍👦🔄"
+            },
+            // Slide 6
+            {
+                heading: { en: "Encouraging Good Relations", th: "การส่งเสริมสัมพันธภาพที่ดี" },
+                subheading: { en: "Things to Do in a Family", th: "สิ่งที่ควรทำในครอบครัว" },
+                points: [
+                    { en: "Talk or consult with one another.", th: "พูดคุยหรือปรึกษาหารือกัน" },
+                    { en: "Trust and respect each other.", th: "ไว้วางใจและเคารพซึ่งกันและกัน" },
+                    { en: "Have enough time for one another.", th: "มีเวลาให้กันอย่างเพียงพอ" },
+                    { en: "Show love, intimacy, and understanding.", th: "แสดงความรัก ความใกล้ชิด และความเข้าใจ" }
+                ],
+                diagram: "🗣️❤️⏳"
+            },
+            // Slide 7
+            {
+                heading: { en: "Understanding Conflict", th: "ทำความเข้าใจความขัดแย้ง" },
+                subheading: { en: "Why Does Conflict Happen?", th: "ทำไมจึงเกิดความขัดแย้ง?" },
+                points: [
+                    { en: "Conflicts are normal and happen in every family.", th: "ความขัดแย้งเป็นเรื่องปกติและเกิดขึ้นได้ในทุกครอบครัว" },
+                    { en: "It's important not to let conflicts get worse.", th: "สิ่งสำคัญคืออย่าปล่อยให้ความขัดแย้งเลวร้ายลง" },
+                    { en: "The key is to talk, analyze the cause, and solve the problem.", th: "กุญแจสำคัญคือการพูดคุย วิเคราะห์สาเหตุ และแก้ไขปัญหา" }
+                ],
+                diagram: "😠⚡️➡️🤔"
+            },
+            // Slide 8
+            {
+                heading: { en: "Common Family Flashpoints", th: "จุดวาบไฟทั่วไปในครอบครัว" },
+                subheading: { en: "Causes of Conflict: Spouses", th: "สาเหตุของความขัดแย้ง: คู่สมรส" },
+                points: [
+                    { en: "Different personalities and nature.", th: "บุคลิกและนิสัยที่แตกต่างกัน" },
+                    { en: "Incompatibility of relatives from both sides.", th: "ความไม่ลงรอยกันของญาติทั้งสองฝ่าย" },
+                    { en: "Lack of awareness of one's responsibility.", th: "ขาดความตระหนักในความรับผิดชอบของตนเอง" },
+                    { en: "Lack of time for each other.", th: "ไม่มีเวลาให้กัน" }
+                ],
+                diagram: "🎭🤷‍♂️⏳"
+            },
+            // Slide 9
+            {
+                heading: { en: "Parent-Child Gaps", th: "ช่องว่างระหว่างพ่อแม่ลูก" },
+                subheading: { en: "Causes of Conflict: Parents & Children", th: "สาเหตุของความขัดแย้ง: พ่อแม่และลูก" },
+                points: [
+                    { en: "Generation gap (different ages and experiences).", th: "ช่องว่างระหว่างวัย (อายุและประสบการณ์ที่แตกต่างกัน)" },
+                    { en: "Fussy behaviors of parents.", th: "พฤติกรรมจู้จี้จุกจิกของพ่อแม่" },
+                    { en: "High expectations for a child.", th: "ความคาดหวังสูงต่อลูก" },
+                    { en: "Choice of friends.", th: "การเลือกคบเพื่อน" }
+                ],
+                diagram: "👨‍👦‍👦🆚"
+            },
+            // Slide 10
+            {
+                heading: { en: "The Impact of Arguments", th: "ผลกระทบของการโต้เถียง" },
+                subheading: { en: "How Conflict Affects Family Members", th: "ความขัดแย้งส่งผลกระทบต่อสมาชิกในครอบครัวอย่างไร" },
+                points: [
+                    { en: "Can lead to mental health problems and high stress.", th: "อาจนำไปสู่ปัญหาสุขภาพจิตและความเครียดสูง" },
+                    { en: "Can lead to divorce of a couple.", th: "อาจนำไปสู่การหย่าร้างของคู่สมรส" },
+                    { en: "Children may have a greater risk of emotional, social, and behavioral problems.", th: "เด็กอาจมีความเสี่ยงสูงต่อปัญหาทางอารมณ์ สังคม และพฤติกรรม" }
+                ],
+                diagram: "😟💔😥"
+            },
+            // Slide 11
+            {
+                heading: { en: "Building Bridges", th: "การสร้างสะพาน" },
+                subheading: { en: "Ways to Prevent & Solve Conflicts", th: "แนวทางการป้องกันและแก้ไขความขัดแย้ง" },
+                points: [
+                    { en: "Share love and care.", th: "แบ่งปันความรักและความห่วงใย" },
+                    { en: "Adapt yourselves to one another.", th: "ปรับตัวเข้าหากัน" },
+                    { en: "Set up clear rules for the family.", th: "ตั้งกฎเกณฑ์ที่ชัดเจนสำหรับครอบครัว" }
+                ],
+                diagram: "❤️🤝📜"
+            },
+            // Slide 12
+            {
+                heading: { en: "Effective Communication", th: "การสื่อสารที่มีประสิทธิภาพ" },
+                subheading: { en: "More Ways to Solve Conflicts", th: "แนวทางการแก้ไขความขัดแย้งเพิ่มเติม" },
+                points: [
+                    { en: "Express how one feels directly and politely.", th: "แสดงความรู้สึกของตนเองโดยตรงและสุภาพ" },
+                    { en: "Discuss the present problem with reason.", th: "หารือเกี่ยวกับปัญหาปัจจุบันด้วยเหตุผล" },
+                    { en: "Listen to each other's opinion.", th: "รับฟังความคิดเห็นของกันและกัน" },
+                    { en: "Do not use emotions to solve problems.", th: "อย่าใช้อารมณ์ในการแก้ปัญหา" }
+                ],
+                diagram: "🗣️👂🧠"
+            },
+            // Slide 13
+            {
+                heading: { en: "Actions to Avoid", th: "การกระทำที่ควรหลีกเลี่ยง" },
+                subheading: { en: "Things Family Members Should NOT Do", th: "สิ่งที่สมาชิกในครอบครัวไม่ควรทำ" },
+                points: [
+                    { en: "Using violence against each other.", th: "การใช้ความรุนแรงต่อกัน" },
+                    { en: "Making a quarrel or arguing.", th: "การทะเลาะวิวาทหรือโต้เถียง" },
+                    { en: "Having lies and secrets.", th: "การโกหกและความลับ" },
+                    { en: "Being unfaithful.", th: "การนอกใจ" }
+                ],
+                diagram: "🚫 😠🤫"
+            },
+            // Slide 14
+            {
+                heading: { en: "More Actions to Avoid", th: "การกระทำที่ควรหลีกเลี่ยง (ต่อ)" },
+                subheading: { en: "More Things to Avoid for a Happy Family", th: "สิ่งที่ควรหลีกเลี่ยงเพิ่มเติมเพื่อครอบครัวที่มีความสุข" },
+                points: [
+                    { en: "Working too much.", th: "ทำงานมากเกินไป" },
+                    { en: "Spending money wastefully.", th: "ใช้จ่ายเงินอย่างสิ้นเปลือง" },
+                    { en: "Using addictive substances.", th: "การใช้สารเสพติด" },
+                    { en: "Spoiling a child or expecting too much.", th: "ตามใจลูกหรือคาดหวังมากเกินไป" }
+                ],
+                diagram: "🚫💼💸💊"
+            },
+            // Slide 15
+            {
+                heading: { en: "Creating a Warm Home", th: "การสร้างบ้านที่อบอุ่น" },
+                subheading: { en: "How a Warm-Hearted Family Can Be Created", th: "จะสร้างครอบครัวที่อบอุ่นได้อย่างไร" },
+                points: [
+                    { en: "Have appropriate emotional relationships.", th: "มีความสัมพันธ์ทางอารมณ์ที่เหมาะสม" },
+                    { en: "Have a distinct leader and clear responsibilities.", th: "มีผู้นำที่ชัดเจนและความรับผิดชอบที่ชัดเจน" },
+                    { en: "Solve conflicts effectively.", th: "แก้ไขความขัดแย้งอย่างมีประสิทธิภาพ" },
+                    { en: "Always communicate and spend time together.", th: "สื่อสารและใช้เวลาร่วมกันเสมอ" }
+                ],
+                diagram: "😊👑✅"
+            },
+            // Slide 16
+            {
+                heading: { en: "Scenario 1: Relatives", th: "สถานการณ์ที่ 1: ญาติ" },
+                subheading: { en: "Analyzing a Common Problem", th: "การวิเคราะห์ปัญหาทั่วไป" },
+                points: [
+                    { en: "Problem: Conflict between husband and wife due to incompatibility of relatives.", th: "ปัญหา: ความขัดแย้งระหว่างสามีภรรยาเนื่องจากความไม่ลงรอยกันของญาติ" },
+                    { en: "Cause: Lack of understanding between families.", th: "สาเหตุ: ขาดความเข้าใจระหว่างครอบครัว" },
+                    { en: "Solution: Try to understand and respect each other's senior relatives.", th: "วิธีแก้: พยายามทำความเข้าใจและเคารพญาติผู้ใหญ่ของกันและกัน" }
+                ],
+                diagram: "👵🆚🧓"
+            },
+            // Slide 17
+            {
+                heading: { en: "Scenario 2: Generation Gap", th: "สถานการณ์ที่ 2: ช่องว่างระหว่างวัย" },
+                subheading: { en: "Analyzing a Common Problem", th: "การวิเคราะห์ปัญหาทั่วไป" },
+                points: [
+                    { en: "Problem: Conflict between parents and children.", th: "ปัญหา: ความขัดแย้งระหว่างพ่อแม่และลูก" },
+                    { en: "Cause: The generation gap.", th: "สาเหตุ: ช่องว่างระหว่างวัย" },
+                    { en: "Solution: They should learn to adapt themselves with each other.", th: "วิธีแก้: ควรเรียนรู้ที่จะปรับตัวเข้าหากัน" }
+                ],
+                diagram: "👩‍👧‍👦⚡️"
+            },
+            // Slide 18
+            {
+                heading: { en: "Scenario 3: Personalities", th: "สถานการณ์ที่ 3: บุคลิกภาพ" },
+                subheading: { en: "Analyzing a Common Problem", th: "การวิเคราะห์ปัญหาทั่วไป" },
+                points: [
+                    { en: "Problem: Conflict between husband and wife.", th: "ปัญหา: ความขัดแย้งระหว่างสามีภรรยา" },
+                    { en: "Cause: Different personality and nature.", th: "สาเหตุ: บุคลิกและนิสัยที่แตกต่างกัน" },
+                    { en: "Solution: The husband and wife have to compromise with each other.", th: "วิธีแก้: สามีภรรยาต้องประนีประนอมกัน" }
+                ],
+                diagram: "😠🆚😊"
+            },
+            // Slide 19
+            {
+                heading: { en: "Summary of Key Principles", th: "สรุปหลักการสำคัญ" },
+                subheading: { en: "Your Toolkit for a Happy Family", th: "เครื่องมือของคุณเพื่อครอบครัวที่มีความสุข" },
+                points: [
+                    { en: "Communicate openly and honestly.", th: "สื่อสารอย่างเปิดเผยและจริงใจ" },
+                    { en: "Respect everyone's feelings and opinions.", th: "เคารพความรู้สึกและความคิดเห็นของทุกคน" },
+                    { en: "Be responsible and cooperative.", th: "มีความรับผิดชอบและให้ความร่วมมือ" },
+                    { en: "Make time for each other.", th: "หาเวลาให้กันและกัน" }
+                ],
+                diagram: "🗣️🤝✅⏳"
+            },
+            // Slide 20
+            {
+                heading: { en: "Ready to Practice?", th: "พร้อมที่จะฝึกฝนหรือยัง?" },
+                subheading: { en: "Let's Move to the Simulation!", th: "ไปที่การจำลองสถานการณ์กันเถอะ!" },
+                points: [
+                    { en: "You have learned the principles of strong family relationships.", th: "คุณได้เรียนรู้หลักการของสัมพันธภาพในครอบครัวที่แข็งแกร่งแล้ว" },
+                    { en: "Now it's time to apply your knowledge.", th: "ตอนนี้ถึงเวลาที่จะนำความรู้ของคุณไปใช้" },
+                    { en: "Click 'Next' to face some real-life scenarios!", th: "คลิก 'ถัดไป' เพื่อเผชิญกับสถานการณ์ในชีวิตจริง!" }
+                ],
+                diagram: "🧠➡️🎮"
+            }
+        ];
+        
+        content.simulation = {
+            title: { en: "Conflict Resolution Simulation", th: "การจำลองการแก้ไขความขัดแย้ง" },
+            scenarios: [
+                {
+                    situation: { en: "Your younger sibling borrows your favorite jacket without asking and gets it dirty. You are very angry. What do you do?", th: "น้องของคุณยืมเสื้อแจ็คเก็ตตัวโปรดของคุณไปโดยไม่ขอและทำมันสกปรก คุณโกรธมาก คุณจะทำอย่างไร?" },
+                    options: [
+                        { text: { en: "Yell at them immediately and demand they clean it.", th: "ตะคอกใส่พวกเขาทันทีและสั่งให้พวกเขาทำความสะอาด" }, outcome: { en: "This might lead to a bigger fight. Your sibling feels attacked and gets defensive. The problem isn't solved peacefully.", th: "สิ่งนี้อาจนำไปสู่การทะเลาะที่ใหญ่ขึ้น น้องของคุณรู้สึกว่าถูกโจมตีและตั้งรับ ปัญหาไม่ได้รับการแก้ไขอย่างสันติ" } },
+                        { text: { en: "Calm down first, then explain that you were upset because they didn't ask and ask them to help clean it.", th: "ใจเย็นๆ ก่อน แล้วอธิบายว่าคุณเสียใจเพราะพวกเขาไม่ขอและขอให้พวกเขาช่วยทำความสะอาด" }, outcome: { en: "Excellent choice! By expressing your feelings calmly and focusing on a solution, you teach respect and solve the problem together.", th: "เป็นทางเลือกที่ยอดเยี่ยม! การแสดงความรู้สึกของคุณอย่างใจเย็นและมุ่งเน้นไปที่การแก้ปัญหา คุณได้สอนเรื่องความเคารพและแก้ไขปัญหาร่วมกัน" } },
+                        { text: { en: "Say nothing, but take one of their favorite things to get even.", th: "ไม่พูดอะไร แต่เอาของโปรดของพวกเขาไปเพื่อเอาคืน" }, outcome: { en: "This creates more conflict and mistrust. Revenge doesn't solve the original problem and damages your relationship.", th: "สิ่งนี้สร้างความขัดแย้งและความไม่ไว้วางใจมากขึ้น การแก้แค้นไม่ได้แก้ปัญหาดั้งเดิมและทำลายความสัมพันธ์ของคุณ" } }
+                    ]
+                },
+                {
+                    situation: { en: "Your parents think you are spending too much time on your phone and not enough on homework. They want to take your phone away. What do you do?", th: "พ่อแม่ของคุณคิดว่าคุณใช้เวลาอยู่กับโทรศัพท์มากเกินไปและไม่เพียงพอกับการบ้าน พวกเขาต้องการยึดโทรศัพท์ของคุณ คุณจะทำอย่างไร?" },
+                    options: [
+                        { text: { en: "Argue that all your friends are online and it's unfair.", th: "โต้เถียงว่าเพื่อนของคุณทุกคนออนไลน์และมันไม่ยุติธรรม" }, outcome: { en: "This often sounds like an excuse to parents. It doesn't address their concern about your homework and can lead to more restrictions.", th: "สิ่งนี้มักจะฟังดูเหมือนข้ออ้างสำหรับผู้ปกครอง มันไม่ได้แก้ไขความกังวลของพวกเขาเกี่ยวกับการบ้านของคุณและอาจนำไปสู่ข้อจำกัดที่มากขึ้น" } },
+                        { text: { en: "Slam the door and ignore them.", th: "กระแทกประตูและไม่สนใจพวกเขา" }, outcome: { en: "This shows disrespect and avoids the problem. It will likely make your parents more frustrated and less willing to compromise.", th: "สิ่งนี้แสดงถึงการไม่เคารพและหลีกเลี่ยงปัญหา มันจะทำให้พ่อแม่ของคุณหงุดหงิดมากขึ้นและไม่เต็มใจที่จะประนีประนอม" } },
+                        { text: { en: "Listen to their concern, acknowledge it, and propose a schedule where you have dedicated time for both homework and phone use.", th: "รับฟังความกังวลของพวกเขา ยอมรับมัน และเสนอ ตารางเวลาที่คุณมีเวลาเฉพาะสำหรับการบ้านและการใช้โทรศัพท์" }, outcome: { en: "This is the best approach! It shows maturity, respect for their opinion, and a willingness to solve the problem together. They are more likely to trust you.", th: "นี่เป็นแนวทางที่ดีที่สุด! มันแสดงให้เห็นถึงวุฒิภาวะ การเคารพความคิดเห็นของพวกเขา และความเต็มใจที่จะแก้ไขปัญหาร่วมกัน พวกเขามีแนวโน้มที่จะไว้วางใจคุณมากขึ้น" } }
+                    ]
+                }
+            ]
+        };
+
+        content.quiz = {
+            knowledge: [
+                { q: { en: "Which of the following is a key principle of building a good relationship?", th: "ข้อใดคือหลักการสำคัญในการสร้างสัมพันธภาพที่ดี?" }, o: [{ en: "Always being right", th: "การเป็นฝ่ายถูกเสมอ" }, { en: "Respecting one another's rights", th: "การเคารพสิทธิของกันและกัน" }, { en: "Avoiding all conversations", th: "การหลีกเลี่ยงการสนทนาทั้งหมด" }, { en: "Keeping secrets", th: "การเก็บความลับ" }], a: 1 },
+                { q: { en: "What is a common cause of conflict between parents and children mentioned in the text?", th: "อะไรคือสาเหตุทั่วไปของความขัดแย้งระหว่างพ่อแม่และลูกที่กล่าวถึงในบทเรียน?" }, o: [{ en: "Having too much in common", th: "การมีอะไรที่เหมือนกันมากเกินไป" }, { en: "The generation gap", th: "ช่องว่างระหว่างวัย" }, { en: "Agreeing on friends", th: "การเห็นด้วยเรื่องเพื่อน" }, { en: "Spending too much time together", th: "การใช้เวลาร่วมกันมากเกินไป" }], a: 1 },
+                { q: { en: "The main objective of building a relationship within a family is to create a...", th: "วัตถุประสงค์หลักของการสร้างสัมพันธภาพในครอบครัวคือการสร้าง..." }, o: [{ en: "Strict and orderly house", th: "บ้านที่เข้มงวดและเป็นระเบียบ" }, { en: "Family where no one talks", th: "ครอบครัวที่ไม่มีใครพูดคุยกัน" }, { en: "Warm-hearted and happy family", th: "ครอบครัวที่อบอุ่นและมีความสุข" }, { en: "Competitive environment", th: "สภาพแวดล้อมที่มีการแข่งขัน" }], a: 2 },
+                { q: { en: "What is NOT a recommended way to solve family conflicts?", th: "ข้อใดไม่ใช่วิธีที่แนะนำในการแก้ไขความขัดแย้งในครอบครัว?" }, o: [{ en: "Listening to each other's opinion", th: "การรับฟังความคิดเห็นของกันและกัน" }, { en: "Using emotions to make decisions", th: "การใช้อารมณ์ในการตัดสินใจ" }, { en: "Discussing the problem with reason", th: "การหารือเกี่ยวกับปัญหาด้วยเหตุผล" }, { en: "Adapting to one another", th: "การปรับตัวเข้าหากัน" }], a: 1 },
+                { q: { en: "A relationship is defined as the condition of relations with...", th: "สัมพันธภาพถูกนิยามว่าเป็นสภาวะความสัมพันธ์กับ..." }, o: [{ en: "Only oneself", th: "ตนเองเท่านั้น" }, { en: "Only animals", th: "สัตว์เท่านั้น" }, { en: "Another person or many people", th: "บุคคลอื่นหรือหลายคน" }, { en: "Only objects", th: "วัตถุเท่านั้น" }], a: 2 }
+            ],
+            true_false: [
+                { q: { en: "It is abnormal for families to experience conflict.", th: "เป็นเรื่องผิดปกติที่ครอบครัวจะประสบกับความขัดแย้ง" }, a: false },
+                { q: { en: "Using violence is an effective way to solve problems.", th: "การใช้ความรุนแรงเป็นวิธีแก้ปัญหาที่มีประสิทธิภาพ" }, a: false },
+                { q: { en: "A good relationship supports the involved people in being happy.", th: "สัมพันธภาพที่ดีสนับสนุนให้ผู้ที่เกี่ยวข้องมีความสุข" }, a: true },
+                { q: { en: "Having a distinct leader and clear responsibilities can help create a warm-hearted family.", th: "การมีผู้นำที่ชัดเจนและความรับผิดชอบที่ชัดเจนสามารถช่วยสร้างครอบครัวที่อบอุ่นได้" }, a: true },
+                { q: { en: "You should always use emotions to solve problems with family.", th: "คุณควรใช้อารมณ์ในการแก้ปัญหากับครอบครัวเสมอ" }, a: false }
+            ],
+            matching: {
+                title: { en: "Match the cause of conflict with the best solution.", th: "จับคู่สาเหตุของความขัดแย้งกับวิธีแก้ปัญหาที่ดีที่สุด" },
+                terms: [
+                    { en: "Generation gap", th: "ช่องว่างระหว่างวัย" },
+                    { en: "Different personalities", th: "บุคลิกที่แตกต่างกัน" },
+                    { en: "Lack of time for each other", th: "ไม่มีเวลาให้กัน" },
+                    { en: "Incompatibility of relatives", th: "ความไม่ลงรอยกันของญาติ" },
+                    { en: "High expectations for a child", th: "ความคาดหวังสูงต่อลูก" }
+                ],
+                definitions: [
+                    { en: "Compromise with each other", th: "ประนีประนอมกัน" },
+                    { en: "Understand and respect senior relatives", th: "ทำความเข้าใจและเคารพญาติผู้ใหญ่" },
+                    { en: "Learn to adapt to each other", th: "เรียนรู้ที่จะปรับตัวเข้าหากัน" },
+                    { en: "Have realistic goals and offer support", th: "มีเป้าหมายที่เป็นจริงและให้การสนับสนุน" },
+                    { en: "Schedule and prioritize family time", th: "จัดตารางเวลาและให้ความสำคัญกับเวลาของครอบครัว" }
+                ],
+                correct_pairs: { 0: 2, 1: 0, 2: 4, 3: 1, 4: 3 } // term_index: definition_index
+            },
+            contextual: [
+                 { q: { en: "A teenager wants to go to a late-night party, but their parents are worried about safety. What is the most cooperative first step?", th: "วัยรุ่นต้องการไปปาร์ตี้ตอนดึก แต่พ่อแม่กังวลเรื่องความปลอดภัย ขั้นตอนแรกที่ให้ความร่วมมือมากที่สุดคืออะไร?" }, o: [{ en: "Sneak out of the house.", th: "แอบออกจากบ้าน" }, { en: "Have an open discussion about their concerns and propose a compromise (e.g., an earlier curfew).", th: "มีการสนทนาอย่างเปิดเผยเกี่ยวกับความกังวลของพวกเขาและเสนอการประนีประนอม (เช่น เวลากลับบ้านเร็วขึ้น)" }, { en: "Yell that they are being unfair.", th: "ตะโกนว่าพวกเขาไม่ยุติธรรม" }, { en: "Refuse to talk about it.", th: "ปฏิเสธที่จะพูดคุยเกี่ยวกับเรื่องนี้" }], a: 1 },
+                 { q: { en: "A family is arguing because the children are not doing their chores. What family principle could solve this?", th: "ครอบครัวหนึ่งกำลังโต้เถียงกันเพราะลูกๆ ไม่ทำงานบ้าน หลักการครอบครัวใดที่สามารถแก้ปัญหานี้ได้?" }, o: [{ en: "Being responsible for one's duties.", th: "การรับผิดชอบต่อหน้าที่ของตนเอง" }, { en: "Having secrets.", th: "การมีความลับ" }, { en: "Spending money wastefully.", th: "การใช้จ่ายเงินอย่างสิ้นเปลือง" }, { en: "Being isolated.", th: "การอยู่โดดเดี่ยว" }], a: 0 },
+                 { q: { en: "If one family member feels they are never listened to, which action would best improve the situation?", th: "หากสมาชิกในครอบครัวคนหนึ่งรู้สึกว่าไม่มีใครรับฟังเขา การกระทำใดจะช่วยปรับปรุงสถานการณ์ได้ดีที่สุด?" }, o: [{ en: "Talking even louder.", th: "พูดเสียงดังขึ้น" }, { en: "Stopping talking completely.", th: "หยุดพูดโดยสิ้นเชิง" }, { en: "The family agrees to practice active listening when that person speaks.", th: "ครอบครัวตกลงที่จะฝึกการฟังอย่างตั้งใจเมื่อบุคคลนั้นพูด" }, { en: "Ignoring the feeling.", th: "เพิกเฉยต่อความรู้สึก" }], a: 2 },
+                 { q: { en: "A couple discovers they have very different ideas about how to spend money. To prevent conflict, they should...", th: "คู่รักคู่หนึ่งค้นพบว่าพวกเขามีความคิดที่แตกต่างกันมากเกี่ยวกับการใช้จ่ายเงิน เพื่อป้องกันความขัดแย้ง พวกเขาควร..." }, o: [{ en: "Have separate secret bank accounts.", th: "มีบัญชีธนาคารลับแยกกัน" }, { en: "Let one person make all the decisions.", th: "ให้คนหนึ่งตัดสินใจทั้งหมด" }, { en: "Never talk about money.", th: "ไม่เคยพูดเรื่องเงิน" }, { en: "Sit down, discuss their values, and create a shared budget.", th: "นั่งลง พูดคุยเกี่ยวกับค่านิยมของพวกเขา และสร้างงบประมาณร่วมกัน" }], a: 3 },
+                 { q: { en: "A child gets a bad grade. The parent's high expectation was a B. What is a supportive response?", th: "เด็กคนหนึ่งได้เกรดไม่ดี พ่อแม่คาดหวังเกรด B การตอบสนองที่ให้การสนับสนุนคืออะไร?" }, o: [{ en: "Grounding the child for a month.", th: "กักบริเวณเด็กเป็นเวลาหนึ่งเดือน" }, { en: "Saying 'I told you that you weren't studying enough.'", th: "พูดว่า 'ฉันบอกแล้วว่าเธอเรียนไม่พอ'" }, { en: "Asking the child what they found difficult and how they can help them study next time.", th: "ถามเด็กว่าพวกเขาพบว่าอะไรยากและจะช่วยพวกเขาเรียนในครั้งต่อไปได้อย่างไร" }, { en: "Comparing them to their sibling who got an A.", th: "เปรียบเทียบพวกเขากับพี่น้องที่ได้เกรด A" }], a: 2 }
+            ]
+        };
+
+        content.assignment = {
+            title: { en: "Assignment: Fostering Positive Family Dynamics", th: "ชิ้นงาน: การส่งเสริมพลวัตเชิงบวกในครอบครัว" },
+            instructions: { en: "Write a 250-word essay analyzing the causes of family conflicts and proposing effective prevention and resolution strategies. Your essay must follow APA 7th edition formatting guidelines.", th: "เขียนเรียงความ 250 คำ วิเคราะห์สาเหตุของความขัดแย้งในครอบครัวและเสนอกลยุทธ์การป้องกันและแก้ไขที่มีประสิทธิภาพ เรียงความของคุณต้องเป็นไปตามแนวทางการจัดรูปแบบ APA ฉบับที่ 7" },
+            proposedTitle: { en: "Strategies for Building and Maintaining Healthy Family Relationships", th: "กลยุทธ์การสร้างและรักษาสัมพันธภาพที่ดีในครอบครัว" },
+            keyPoints: [
+                { en: "Define what a healthy family relationship entails.", th: "นิยามว่าสัมพันธภาพที่ดีในครอบครัวประกอบด้วยอะไรบ้าง" },
+                { en: "Identify and explain at least two major causes of conflict (e.g., generation gap, financial stress).", th: "ระบุและอธิบายสาเหตุหลักของความขัดแย้งอย่างน้อยสองประการ (เช่น ช่องว่างระหว่างวัย, ความเครียดทางการเงิน)" },
+                { en: "Propose and detail three actionable strategies for conflict resolution (e.g., active listening, family meetings).", th: "เสนอและให้รายละเอียดกลยุทธ์ที่สามารถนำไปปฏิบัติได้สามประการสำหรับการแก้ไขความขัดแย้ง (เช่น การฟังอย่างตั้งใจ, การประชุมครอบครัว)" },
+                { en: "Conclude by summarizing the importance of proactive relationship-building.", th: "สรุปโดยย่อถึงความสำคัญของการสร้างสัมพันธภาพเชิงรุก" }
+            ],
+            keywords: { en: "Family conflict, relationship building, communication, conflict resolution, APA format", th: "ความขัดแย้งในครอบครัว, การสร้างสัมพันธภาพ, การสื่อสาร, การแก้ไขความขัดแย้ง, รูปแบบ APA" },
+            headings: [
+                { en: "1.0 Introduction to Family Dynamics", th: "1.0 บทนำสู่พลวัตครอบครัว" },
+                { en: "2.0 Common Causes of Familial Conflict", th: "2.0 สาเหตุทั่วไปของความขัดแย้งในครอบครัว" },
+                { en: "2.1 The Impact of Generational Gaps", th: "2.1 ผลกระทบของช่องว่างระหว่างวัย" },
+                { en: "2.2 Financial Pressures and Disagreements", th: "2.2 แรงกดดันและความขัดแย้งทางการเงิน" },
+                { en: "3.0 Strategies for Conflict Resolution and Prevention", th: "3.0 กลยุทธ์การแก้ไขและป้องกันความขัดแย้ง" },
+                { en: "3.1 Implementing Active Listening Techniques", th: "3.1 การใช้เทคนิคการฟังอย่างตั้งใจ" },
+                { en: "3.2 Establishing Regular Family Meetings", th: "3.2 การจัดประชุมครอบครัวเป็นประจำ" }
+            ],
+            apaNote: { en: "Remember to include in-text citations, a properly formatted reference list, and ensure any tables or figures follow APA 7th edition guidelines.", th: "อย่าลืมใส่การอ้างอิงในเนื้อหา, รายการอ้างอิงที่จัดรูปแบบอย่างถูกต้อง, และตรวจสอบให้แน่ใจว่าตารางหรือรูปภาพเป็นไปตามแนวทางของ APA ฉบับที่ 7" }
+        };
+
+        content.questionnaire = {
+            title: { en: "Attitude Towards Family Questionnaire", th: "แบบสอบถามทัศนคติต่อครอบครัว" },
+            questions: [
+                { q: { en: "When there is a disagreement at home, my first reaction is to...", th: "เมื่อมีความขัดแย้งที่บ้าน ปฏิกิริยาแรกของฉันคือ..." }, o: [{ en: "Listen to everyone's side.", th: "รับฟังทุกฝ่าย", p: 3 }, { en: "Get angry and argue my point.", th: "โกรธและยืนยันความคิดของตัวเอง", p: 1 }, { en: "Avoid the conversation and go to my room.", th: "หลีกเลี่ยงการสนทนาและไปที่ห้องของฉัน", p: 2 }] },
+                { q: { en: "I help with household chores...", th: "ฉันช่วยทำงานบ้าน..." }, o: [{ en: "Willingly, as my part of the family team.", th: "ด้วยความเต็มใจ ในฐานะส่วนหนึ่งของทีมครอบครัว", p: 3 }, { en: "Only when I am asked or told to.", th: "เฉพาะเมื่อถูกขอหรือสั่ง", p: 2 }, { en: "Rarely or never.", th: "ไม่ค่อยทำหรือไม่เคยทำเลย", p: 1 }] },
+                { q: { en: "I share my feelings (both good and bad) with my family...", th: "ฉันแบ่งปันความรู้สึก (ทั้งดีและไม่ดี) กับครอบครัวของฉัน..." }, o: [{ en: "Often and openly.", th: "บ่อยครั้งและเปิดเผย", p: 3 }, { en: "Sometimes, but only about certain things.", th: "บางครั้ง แต่เฉพาะบางเรื่อง", p: 2 }, { en: "Almost never; I keep things to myself.", th: "แทบจะไม่เคยเลย ฉันเก็บเรื่องต่างๆ ไว้กับตัวเอง", p: 1 }] },
+                { q: { en: "When a family member succeeds at something, I feel...", th: "เมื่อสมาชิกในครอบครัวประสบความสำเร็จในบางสิ่ง ฉันรู้สึก..." }, o: [{ en: "Genuinely happy and proud for them.", th: "มีความสุขและภูมิใจกับพวกเขาอย่างแท้จริง", p: 3 }, { en: "Indifferent or I don't pay much attention.", th: "เฉยๆ หรือไม่ค่อยสนใจ", p: 2 }, { en: "A little bit jealous.", th: "อิจฉานิดหน่อย", p: 1 }] },
+                { q: { en: "Spending quality time with my family is...", th: "การใช้เวลาคุณภาพกับครอบครัวของฉันคือ..." }, o: [{ en: "Something I enjoy and look forward to.", th: "สิ่งที่ฉันสนุกและรอคอย", p: 3 }, { en: "Okay, but I'd rather be with friends.", th: "ก็โอเค แต่ฉันอยากอยู่กับเพื่อนมากกว่า", p: 2 }, { en: "A chore or something I have to do.", th: "ภาระหรือสิ่งที่ฉันต้องทำ", p: 1 }] },
+                { q: { en: "If I make a mistake that affects my family, I...", th: "ถ้าฉันทำผิดพลาดที่ส่งผลกระทบต่อครอบครัว ฉัน..." }, o: [{ en: "Apologize sincerely and try to make it right.", th: "ขอโทษอย่างจริงใจและพยายามแก้ไขให้ถูกต้อง", p: 3 }, { en: "Wait to see if anyone notices.", th: "รอดูว่ามีใครสังเกตเห็นหรือไม่", p: 2 }, { en: "Try to blame someone or something else.", th: "พยายามโทษคนอื่นหรือสิ่งอื่น", p: 1 }] },
+                { q: { en: "I show appreciation (saying 'thank you') for things my family members do for me...", th: "ฉันแสดงความขอบคุณ (พูดว่า 'ขอบคุณ') สำหรับสิ่งที่สมาชิกในครอบครัวทำให้ฉัน..." }, o: [{ en: "Regularly, for both big and small things.", th: "เป็นประจำ ทั้งเรื่องใหญ่และเรื่องเล็ก", p: 3 }, { en: "Occasionally, for very big things.", th: "บางครั้ง สำหรับเรื่องที่ใหญ่มาก", p: 2 }, { en: "Hardly ever.", th: "แทบจะไม่เคยเลย", p: 1 }] },
+                { q: { en: "Respecting the opinions of my elders, even if I disagree, is...", th: "การเคารพความคิดเห็นของผู้ใหญ่ แม้ว่าฉันจะไม่เห็นด้วย คือ..." }, o: [{ en: "Important, and I try my best to do it.", th: "สำคัญ และฉันพยายามทำให้ดีที่สุด", p: 3 }, { en: "Difficult, and I often argue.", th: "ยาก และฉันมักจะโต้เถียง", p: 2 }, { en: "Not something I think about.", th: "ไม่ใช่สิ่งที่ฉันคิดถึง", p: 1 }] },
+                { q: { en: "When my parents set a rule, I...", th: "เมื่อพ่อแม่ของฉันตั้งกฎ ฉัน..." }, o: [{ en: "Try to understand the reason behind it and follow it.", th: "พยายามทำความเข้าใจเหตุผลเบื้องหลังและปฏิบัติตาม", p: 3 }, { en: "Follow it, but complain about it.", th: "ปฏิบัติตาม แต่บ่นเกี่ยวกับมัน", p: 2 }, { en: "Try to find ways to break it without getting caught.", th: "พยายามหาวิธีที่จะฝ่าฝืนโดยไม่ถูกจับได้", p: 1 }] },
+                { q: { en: "I believe my family is a team where we should all support each other.", th: "ฉันเชื่อว่าครอบครัวของฉันเป็นทีมที่เราทุกคนควรสนับสนุนซึ่งกันและกัน" }, o: [{ en: "Strongly agree.", th: "เห็นด้วยอย่างยิ่ง", p: 3 }, { en: "Somewhat agree.", th: "ค่อนข้างเห็นด้วย", p: 2 }, { en: "Disagree.", th: "ไม่เห็นด้วย", p: 1 }] }
+            ]
+        };
+
+        content.reflection = {
+            title: { en: "Time to Reflect! 🤔", th: "ได้เวลาไตร่ตรอง! 🤔" },
+            prompts: [
+                { en: "Which principle of building relationships do you think is most important in your own family? Why?", th: "คุณคิดว่าหลักการสร้างสัมพันธภาพข้อใดสำคัญที่สุดในครอบครัวของคุณ? เพราะอะไร?" },
+                { en: "Describe a time you had a small conflict with a family member. How was it resolved? What could you have done differently?", th: "อธิบายช่วงเวลาที่คุณมีความขัดแย้งเล็กน้อยกับสมาชิกในครอบครัว มันได้รับการแก้ไขอย่างไร? คุณสามารถทำอะไรที่แตกต่างออกไปได้บ้าง?" },
+                { en: "What is one specific action you can take this week to improve your relationship with a family member?", th: "การกระทำเฉพาะอย่างหนึ่งที่คุณสามารถทำได้ในสัปดาห์นี้เพื่อปรับปรุงความสัมพันธ์ของคุณกับสมาชิกในครอบครัวคืออะไร?" }
+            ]
+        };
+
+        // --- RENDERING FUNCTIONS ---
+
+        function render() {
+            const section = content.sections[currentSectionIndex];
+            switch (section.type) {
+                case 'presentation': renderPresentation(); break;
+                case 'simulation': renderSimulation(); break;
+                case 'quiz': renderQuiz(); break;
+                case 'assignment': renderAssignment(); break;
+                case 'questionnaire': renderQuestionnaire(); break;
+                case 'reflection': renderReflection(); break;
+                case 'report': renderReport(); break;
+            }
+            updateNavigation();
+            applyLanguage();
+        }
+
+        function renderPresentation() {
+            const slide = content.presentation[currentSlideIndex];
+            const pointsHTML = slide.points.map(point => `<li class="mb-2" data-en="${point.en}" data-th="${point.th}">${point[language]}</li>`).join('');
+            mainContent.innerHTML = `
+                <div class="p-4 slide-content">
+                    <h2 class="text-3xl font-bold text-indigo-700" data-en="${slide.heading.en}" data-th="${slide.heading.th}">${slide.heading[language]}</h2>
+                    <p class="text-xl font-semibold text-gray-600 mb-6" data-en="${slide.subheading.en}" data-th="${slide.subheading.th}">${slide.subheading[language]}</p>
+                    <div class="flex flex-col md:flex-row gap-8 h-full">
+                        <div class="md:w-1/2 text-lg">
+                            <ul class="list-disc list-inside space-y-3">${pointsHTML}</ul>
+                        </div>
+                        <div class="md:w-1/2 flex justify-center items-center bg-gray-100 rounded-lg p-6 min-h-[200px]">
+                            <div class="text-7xl md:text-8xl text-center leading-tight">${slide.diagram}</div>
+                        </div>
+                    </div>
+                </div>`;
+        }
+        
+        function renderSimulation() {
+            const sim = content.simulation;
+            let html = `<h2 class="text-3xl font-bold mb-4 text-center" data-en="${sim.title.en}" data-th="${sim.title.th}">${sim.title[language]}</h2>`;
+            sim.scenarios.forEach((scenario, index) => {
+                html += `<div class="mb-8 p-4 border rounded-lg bg-gray-50">
+                    <p class="font-semibold text-lg mb-4" data-en="Scenario ${index + 1}: ${scenario.situation.en}" data-th="สถานการณ์ที่ ${index + 1}: ${scenario.situation.th}">Scenario ${index + 1}: ${scenario.situation[language]}</p>
+                    <div class="space-y-2 mb-4">
+                        ${scenario.options.map((option, optIndex) => `<button onclick="showOutcome(${index}, ${optIndex})" class="w-full text-left btn bg-white hover:bg-indigo-100 border border-indigo-300 p-3 rounded-lg" data-en="${option.text.en}" data-th="${option.text.th}">${option.text[language]}</button>`).join('')}
+                    </div>
+                    <div id="outcome-${index}" class="p-3 rounded-lg bg-yellow-100 border border-yellow-300 hidden"></div>
+                </div>`;
+            });
+            mainContent.innerHTML = html;
+        }
+
+        function showOutcome(scenarioIndex, optionIndex) {
+            const outcomeEl = document.getElementById(`outcome-${scenarioIndex}`);
+            const outcomeData = content.simulation.scenarios[scenarioIndex].options[optionIndex].outcome;
+            outcomeEl.innerHTML = `<strong data-en="Outcome: " data-th="ผลลัพธ์: ">Outcome: </strong><span data-en="${outcomeData.en}" data-th="${outcomeData.th}">${outcomeData[language]}</span>`;
+            outcomeEl.classList.remove('hidden');
+            applyLanguage();
+        }
+
+        let currentQuizPage = 0;
+
+        function renderQuiz() {
+            let html = `<h2 class="text-3xl font-bold mb-4 text-center" data-en="Pop Quiz!" data-th="แบบทดสอบ!">Pop Quiz!</h2>`;
+            const quizSections = [
+                { type: 'knowledge', data: content.quiz.knowledge, title: {en: 'Knowledge Check', th: 'ตรวจสอบความรู้'} },
+                { type: 'true_false', data: content.quiz.true_false, title: {en: 'True or False', th: 'จริงหรือเท็จ'} },
+                { type: 'matching', data: content.quiz.matching, title: {en: 'Matching', th: 'จับคู่'} },
+                { type: 'contextual', data: content.quiz.contextual, title: {en: 'Contextual Questions', th: 'คำถามตามบริบท'} }
+            ];
+            const sectionIndex = currentQuizPage;
+            if (sectionIndex < 2) {
+                const section = quizSections[sectionIndex];
+                const qStartIndex = (sectionIndex * 5);
+                html += `<h3 class="text-xl font-semibold mb-4" data-en="${section.title.en}" data-th="${section.title.th}">${section.title[language]}</h3>`;
+                section.data.forEach((q, index) => {
+                    const questionNumber = qStartIndex + index + 1;
+                    html += `<div class="mb-6 p-4 border rounded-lg bg-gray-50">
+                        <p class="font-semibold mb-2" data-en="Q${questionNumber}: ${q.q.en}" data-th="ข้อ ${questionNumber}: ${q.q.th}">Q${questionNumber}: ${q.q[language]}</p>
+                        ${section.type === 'knowledge' ? 
+                            q.o.map((opt, i) => `<label class="block my-1"><input type="radio" name="q${questionNumber}" value="${i}" onchange="saveQuizAnswer(${questionNumber}, ${i})" ${userAnswers.quiz[questionNumber] === i ? 'checked' : ''}> <span data-en="${opt.en}" data-th="${opt.th}">${opt[language]}</span></label>`).join('') :
+                            `<label class="mr-4"><input type="radio" name="q${questionNumber}" value="true" onchange="saveQuizAnswer(${questionNumber}, true)" ${userAnswers.quiz[questionNumber] === true ? 'checked' : ''}> <span data-en="True" data-th="จริง">True</span></label>
+                             <label><input type="radio" name="q${questionNumber}" value="false" onchange="saveQuizAnswer(${questionNumber}, false)" ${userAnswers.quiz[questionNumber] === false ? 'checked' : ''}> <span data-en="False" data-th="เท็จ">False</span></label>`
+                        }
+                    </div>`;
+                });
+            } else if (sectionIndex === 2) {
+                const matchingData = content.quiz.matching;
+                html += `<h3 class="text-xl font-semibold mb-4" data-en="${matchingData.title.en}" data-th="${matchingData.title.th}">${matchingData.title[language]}</h3>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <div class="flex-1"><ul>
+                        ${matchingData.terms.map((term, i) => `<li class="mb-2 p-2 border rounded bg-indigo-100 flex items-center justify-between">
+                            <span data-en="${term.en}" data-th="${term.th}">${term[language]}</span>
+                            <select class="border rounded p-1" onchange="saveQuizAnswer(${11 + i}, this.value)">
+                                <option value="-1" data-en="Select" data-th="เลือก">Select</option>
+                                ${matchingData.definitions.map((_, j) => `<option value="${j}" ${userAnswers.quiz[11 + i] == j ? 'selected' : ''}>${String.fromCharCode(65 + j)}</option>`).join('')}
+                            </select></li>`).join('')}
+                    </ul></div>
+                    <div class="flex-1"><ul>
+                        ${matchingData.definitions.map((def, i) => `<li class="mb-2 p-2 border rounded bg-green-100"><strong class="mr-2">${String.fromCharCode(65 + i)}.</strong> <span data-en="${def.en}" data-th="${def.th}">${def[language]}</span></li>`).join('')}
+                    </ul></div>
+                </div>`;
+            } else if (sectionIndex === 3) {
+                const section = quizSections[sectionIndex];
+                html += `<h3 class="text-xl font-semibold mb-4" data-en="${section.title.en}" data-th="${section.title.th}">${section.title[language]}</h3>`;
+                section.data.forEach((q, index) => {
+                    const questionNumber = 16 + index;
+                    html += `<div class="mb-6 p-4 border rounded-lg bg-gray-50">
+                        <p class="font-semibold mb-2" data-en="Q${questionNumber}: ${q.q.en}" data-th="ข้อ ${questionNumber}: ${q.q.th}">Q${questionNumber}: ${q.q[language]}</p>
+                        ${q.o.map((opt, i) => `<label class="block my-1"><input type="radio" name="q${questionNumber}" value="${i}" onchange="saveQuizAnswer(${questionNumber}, ${i})" ${userAnswers.quiz[questionNumber] === i ? 'checked' : ''}> <span data-en="${opt.en}" data-th="${opt.th}">${opt[language]}</span></label>`).join('')}
+                    </div>`;
+                });
+            }
+            mainContent.innerHTML = html;
+        }
+
+        function renderAssignment() {
+            const a = content.assignment;
+            mainContent.innerHTML = `
+                <h2 class="text-3xl font-bold mb-2 text-center" data-en="${a.title.en}" data-th="${a.title.th}">${a.title[language]}</h2>
+                <div class="p-4 border-l-4 border-indigo-500 bg-indigo-50 my-4">
+                    <strong data-en="Instructions:" data-th="คำแนะนำ:">Instructions:</strong>
+                    <p data-en="${a.instructions.en}" data-th="${a.instructions.th}">${a.instructions[language]}</p>
+                </div>
+                
+                <h3 class="text-xl font-semibold mt-6 mb-2" data-en="Your Workspace" data-th="พื้นที่ทำงานของคุณ">Your Workspace</h3>
+                <div id="assignment-workspace" class="border p-4 rounded-lg bg-gray-50">
+                    <textarea id="essay-content" class="w-full border rounded p-2" rows="15" placeholder="Start writing your essay here..."></textarea>
+                    <div id="figures-preview" class="mt-4"></div>
+                </div>
+
+                <div class="flex gap-4 mt-4">
+                    <button onclick="addTableToEssay()" class="btn bg-blue-500 text-white p-2 rounded" data-en="Add Table" data-th="เพิ่มตาราง">Add Table</button>
+                    <div class="border p-2 rounded-lg">
+                        <label for="figure-upload" class="font-semibold" data-en="Add Figure:" data-th="เพิ่มรูปภาพ:">Add Figure:</label>
+                        <input type="file" id="figure-upload" accept="image/*" onchange="handleFigureUpload(event)">
+                        <input type="text" id="figure-caption" class="border p-1 rounded mt-1 w-full" placeholder="Enter figure caption here...">
+                    </div>
+                </div>
+
+                <h3 class="text-xl font-semibold mt-6 mb-2" data-en="APA Formatting Guide" data-th="แนวทางการจัดรูปแบบ APA">APA Formatting Guide</h3>
+                <p data-en="${a.apaNote.en}" data-th="${a.apaNote[language]}">${a.apaNote[language]}</p>
+                <div class="apa-box">
+                    <strong data-en="In-text citation example:" data-th="ตัวอย่างการอ้างอิงในเนื้อหา:">In-text citation example:</strong><br>
+                    Effective communication is crucial for resolving conflicts (Smith, 2020).<br><br>
+                    <strong data-en="Reference list example:" data-th="ตัวอย่างรายการอ้างอิง:">Reference list example:</strong><br>
+                    Smith, J. A. (2020). *Family dynamics in the 21st century*. Psychology Press. https://doi.org/10.xxxx/xxxxx
+                </div>
+            `;
+        }
+
+        function renderQuestionnaire() {
+            const qData = content.questionnaire;
+            let html = `<h2 class="text-3xl font-bold mb-4 text-center" data-en="${qData.title.en}" data-th="${qData.title.th}">${qData.title[language]}</h2>`;
+            qData.questions.forEach((item, index) => {
+                const qNum = index + 1;
+                html += `<div class="mb-6 p-4 border rounded-lg bg-gray-50">
+                    <p class="font-semibold mb-2" data-en="${qNum}. ${item.q.en}" data-th="${qNum}. ${item.q.th}">${qNum}. ${item.q[language]}</p>
+                    ${item.o.map((opt, i) => `<label class="block my-1"><input type="radio" name="qn${qNum}" value="${opt.p}" onchange="userAnswers.questionnaire[${qNum}] = ${opt.p}"> <span data-en="${opt.en}" data-th="${opt.th}">${opt[language]}</span></label>`).join('')}
+                </div>`;
+            });
+            html += `<div class="text-center mt-6"><button onclick="evaluateAttitude()" class="btn bg-green-600 hover:bg-green-700 text-white font-bold py-3 px-6 rounded-lg text-lg" data-en="Submit & See Reflection" data-th="ส่งและดูผลการสะท้อน">Submit & See Reflection</button></div>`;
+            mainContent.innerHTML = html;
+        }
+
+        function renderReflection() {
+            const r = content.reflection;
+            let html = `<h2 class="text-3xl font-bold mb-4 text-center" data-en="${r.title.en}" data-th="${r.title.th}">${r.title[language]}</h2>`;
+            r.prompts.forEach((prompt) => {
+                html += `<div class="mb-6">
+                    <label class="font-semibold" data-en="${prompt.en}" data-th="${prompt.th}">${prompt[language]}</label>
+                    <textarea class="w-full border rounded p-2 mt-2" rows="4"></textarea>
+                </div>`;
+            });
+            mainContent.innerHTML = html;
+        }
+        
+        function renderReport() {
+            calculateScore();
+            const {strengths, weaknesses, improvements, guideline} = generateFeedback();
+            mainContent.innerHTML = `
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold mb-2" data-en="Your Results!" data-th="ผลลัพธ์ของคุณ!">Your Results!</h2>
+                    <p class="text-5xl font-bold text-indigo-600 mb-4">${quizScore} / 20</p>
+                    <p class="text-lg mb-6" data-en="You have completed the quiz. See your detailed report below." data-th="คุณทำแบบทดสอบเสร็จแล้ว ดูรายงานโดยละเอียดด้านล่าง">You have completed the quiz. See your detailed report below.</p>
+                    <button onclick="showReportModal()" class="btn bg-purple-600 hover:bg-purple-700 text-white font-bold py-3 px-6 rounded-lg text-lg" data-en="View Detailed Report" data-th="ดูรายงานโดยละเอียด">View Detailed Report</button>
+                </div>`;
+        }
+
+        // --- LOGIC & EVENT HANDLERS ---
+        
+        function addTableToEssay() {
+            const essayTextarea = document.getElementById('essay-content');
+            const tableHTML = `\n\n<table border="1">
+<thead>
+    <tr>
+        <th>Header 1</th>
+        <th>Header 2</th>
+    </tr>
+</thead>
+<tbody>
+    <tr>
+        <td>Data 1</td>
+        <td>Data 2</td>
+    </tr>
+    <tr>
+        <td>Data 3</td>
+        <td>Data 4</td>
+    </tr>
+</tbody>
+</table>
+<p><em>Note.</em> This is a sample table note in APA format.</p>\n\n`;
+            essayTextarea.value += tableHTML;
+        }
+
+        function handleFigureUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const captionText = document.getElementById('figure-caption').value || "Figure 1. Description of the figure.";
+                const figurePreview = document.getElementById('figures-preview');
+                const figureContainer = document.createElement('div');
+                figureContainer.className = 'figure-container my-4 p-2 border rounded';
+                figureContainer.innerHTML = `
+                    <img src="${e.target.result}" alt="${captionText}" class="max-w-full h-auto mx-auto">
+                    <p class="figure-caption mt-2"><em>${captionText}</em></p>
+                `;
+                figurePreview.appendChild(figureContainer);
+                document.getElementById('figure-caption').value = ''; // Clear caption input
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function evaluateAttitude() {
+            let totalScore = 0;
+            const numQuestions = content.questionnaire.questions.length;
+            for (let i = 1; i <= numQuestions; i++) {
+                totalScore += userAnswers.questionnaire[i] || 0;
+            }
+
+            let title, message, advice;
+
+            if (totalScore >= 25) { // 25-30
+                title = { en: "A Shining Example! 🌟", th: "แบบอย่างที่ส่องประกาย! 🌟" };
+                message = { en: "Your answers show a wonderfully positive and healthy attitude towards your family. You value communication, respect, and teamwork. This is the foundation of a strong, happy family.", th: "คำตอบของคุณแสดงถึงทัศนคติที่ดีและเป็นบวกต่อครอบครัวของคุณอย่างน่าอัศจรรย์ คุณให้ความสำคัญกับการสื่อสาร ความเคารพ และการทำงานเป็นทีม นี่คือรากฐานของครอบครัวที่แข็งแกร่งและมีความสุข" };
+                advice = { en: "Keep being the wonderful family member you are. Continue to initiate positive conversations and activities. Your positive energy is a gift to your family.", th: "จงเป็นสมาชิกในครอบครัวที่ยอดเยี่ยมต่อไป ริเริ่มการสนทนาและกิจกรรมเชิงบวกต่อไป พลังบวกของคุณคือของขวัญสำหรับครอบครัวของคุณ" };
+            } else if (totalScore >= 18) { // 18-24
+                title = { en: "On the Right Path! 👍", th: "มาถูกทางแล้ว! 👍" };
+                message = { en: "You have a good, healthy attitude towards your family. You understand the importance of contribution and respect, though sometimes it might be challenging to put into practice.", th: "คุณมีทัศนคติที่ดีและเป็นบวกต่อครอบครัวของคุณ คุณเข้าใจถึงความสำคัญของการมีส่วนร่วมและความเคารพ แม้ว่าบางครั้งอาจเป็นเรื่องท้าทายในการนำไปปฏิบัติ" };
+                advice = { en: "Focus on consistency. Try to make one small, positive change this week, like offering to help without being asked, or sharing a good feeling with a parent. Small steps build strong bonds.", th: "มุ่งเน้นไปที่ความสม่ำเสมอ ลองทำการเปลี่ยนแปลงเล็กๆ น้อยๆ ในเชิงบวกในสัปดาห์นี้ เช่น เสนอตัวช่วยโดยไม่ต้องรอให้ใครขอ หรือแบ่งปันความรู้สึกดีๆ กับพ่อแม่ ก้าวเล็กๆ สร้างสายใยที่แข็งแกร่ง" };
+            } else { // Below 18
+                title = { en: "An Opportunity for Growth 🌱", th: "โอกาสในการเติบโต 🌱" };
+                message = { en: "It seems there might be some challenges in your family relationships right now. It's common to feel disconnected or frustrated sometimes, and it's brave to acknowledge it.", th: "ดูเหมือนว่าอาจมีความท้าทายในความสัมพันธ์ในครอบครัวของคุณในขณะนี้ เป็นเรื่องปกติที่จะรู้สึกขาดการเชื่อมต่อหรือหงุดหงิดในบางครั้ง และการยอมรับมันเป็นความกล้าหาญ" };
+                advice = { en: "Start with yourself. True strength comes from being kind, even when it's hard. Try one small act of kindness for a family member today without expecting anything in return. Remember, every relationship is a two-way street, and your positive actions can inspire change in others.", th: "เริ่มต้นที่ตัวคุณเอง ความแข็งแกร่งที่แท้จริงมาจากการมีเมตตา แม้ในยามที่ยากลำบาก ลองทำความดีเล็กๆ น้อยๆ ให้กับสมาชิกในครอบครัวในวันนี้โดยไม่หวังสิ่งตอบแทน จำไว้ว่าทุกความสัมพันธ์เป็นถนนสองเลน และการกระทำเชิงบวกของคุณสามารถสร้างแรงบันดาลใจให้เกิดการเปลี่ยนแปลงในผู้อื่นได้" };
+            }
+
+            modalContentArea.innerHTML = `
+                <span class="close-btn" onclick="reportModal.style.display='none'">&times;</span>
+                <h2 class="text-2xl font-bold mb-4" data-en="${title.en}" data-th="${title.th}">${title[language]}</h2>
+                <p class="mb-4" data-en="${message.en}" data-th="${message.th}">${message[language]}</p>
+                <div class="p-4 bg-green-100 border-l-4 border-green-500">
+                    <strong data-en="Inspirational Advice:" data-th="คำแนะนำที่สร้างแรงบันดาลใจ:">Inspirational Advice:</strong>
+                    <p data-en="${advice.en}" data-th="${advice.th}">${advice[language]}</p>
+                </div>`;
+            reportModal.style.display = 'flex';
+            applyLanguage();
+        }
+
+
+        function updateNavigation() {
+            const section = content.sections[currentSectionIndex];
+            prevBtn.disabled = (currentSectionIndex === 0 && (section.type !== 'presentation' || currentSlideIndex === 0)) && (section.type !== 'quiz' || currentQuizPage === 0);
+            nextBtn.disabled = (currentSectionIndex === content.sections.length - 1) && (section.type !== 'presentation' || currentSlideIndex === content.presentation.length - 1) && (section.type !== 'quiz' || currentQuizPage === 3);
+            prevBtn.classList.toggle('opacity-50', prevBtn.disabled);
+            nextBtn.classList.toggle('opacity-50', nextBtn.disabled);
+            
+            if(section.type === 'presentation') {
+                pageIndicator.textContent = `Slide ${currentSlideIndex + 1} / ${content.presentation.length}`;
+            } else if (section.type === 'quiz') {
+                pageIndicator.textContent = `Quiz Page ${currentQuizPage + 1} / 4`;
+            } else {
+                pageIndicator.textContent = `${section.title[language]}`;
+            }
+        }
+
+        function navigate(direction) {
+            const section = content.sections[currentSectionIndex];
+            if (section.type === 'presentation') {
+                currentSlideIndex += direction;
+                if (currentSlideIndex < 0) { currentSectionIndex--; currentSlideIndex = 0; } 
+                else if (currentSlideIndex >= content.presentation.length) { currentSectionIndex++; currentSlideIndex = content.presentation.length - 1; }
+            } else if (section.type === 'quiz') {
+                currentQuizPage += direction;
+                if (currentQuizPage < 0) { currentSectionIndex--; currentQuizPage = 0; } 
+                else if (currentQuizPage > 3) { currentSectionIndex++; currentQuizPage = 3; }
+            } else {
+                currentSectionIndex += direction;
+            }
+            if (currentSectionIndex < 0) currentSectionIndex = 0;
+            if (currentSectionIndex >= content.sections.length) currentSectionIndex = content.sections.length - 1;
+            render();
+        }
+
+        function applyLanguage() {
+            document.body.classList.toggle('font-thai', language === 'th');
+            document.querySelectorAll('[data-en]').forEach(el => {
+                el.innerHTML = el.dataset[language] || el.dataset.en;
+            });
+        }
+
+        function saveQuizAnswer(qNum, answer) { userAnswers.quiz[qNum] = answer; }
+
+        function calculateScore() {
+            quizScore = 0;
+            content.quiz.knowledge.forEach((q, i) => { if (userAnswers.quiz[i + 1] === q.a) quizScore++; });
+            content.quiz.true_false.forEach((q, i) => { if (userAnswers.quiz[i + 6] === q.a) quizScore++; });
+            const matchingPairs = content.quiz.matching.correct_pairs;
+            for (let i = 0; i < 5; i++) { if (parseInt(userAnswers.quiz[11 + i]) === matchingPairs[i]) quizScore++; }
+            content.quiz.contextual.forEach((q, i) => { if (userAnswers.quiz[i + 16] === q.a) quizScore++; });
+        }
+        
+        function generateFeedback() {
+            let feedback = { strengths: {}, weaknesses: {}, improvements: {}, guideline: {} };
+            if (quizScore >= 16) {
+                feedback = {
+                    strengths: { en: "Excellent understanding of the principles of building relationships and conflict resolution strategies. You can apply concepts to real-life scenarios effectively.", th: "มีความเข้าใจในหลักการสร้างสัมพันธภาพและกลยุทธ์การแก้ไขความขัดแย้งเป็นอย่างดี สามารถนำแนวคิดไปประยุกต์ใช้กับสถานการณ์ในชีวิตจริงได้อย่างมีประสิทธิภาพ" },
+                    weaknesses: { en: "No significant weaknesses. Review any missed questions to perfect your understanding.", th: "ไม่มีจุดอ่อนที่สำคัญ ทบทวนคำถามที่พลาดไปเพื่อความเข้าใจที่สมบูรณ์แบบ" },
+                    improvements: { en: "Consider how these principles apply to relationships outside the family, such as with friends or teachers.", th: "ลองพิจารณาว่าหลักการเหล่านี้สามารถนำไปใช้กับความสัมพันธ์นอกครอบครัว เช่น กับเพื่อนหรือครู ได้อย่างไร" },
+                    guideline: { en: "Great work! To further your skills, try to actively practice one new communication technique (like active listening) with your family this week.", th: "ทำได้ดีมาก! เพื่อพัฒนาทักษะของคุณต่อไป ลองฝึกเทคนิคการสื่อสารใหม่ๆ (เช่น การฟังอย่างตั้งใจ) กับครอบครัวของคุณในสัปดาห์นี้" }
+                };
+            } else if (quizScore >= 10) {
+                feedback = {
+                    strengths: { en: "Good understanding of the basic causes of conflict and the things families should do to encourage good relations.", th: "มีความเข้าใจที่ดีเกี่ยวกับสาเหตุพื้นฐานของความขัดแย้งและสิ่งที่ครอบครัวควรทำเพื่อส่งเสริมสัมพันธภาพที่ดี" },
+                    weaknesses: { en: "May struggle with matching specific solutions to specific problems and applying principles in nuanced contextual questions.", th: "อาจมีปัญหาในการจับคู่แนวทางการแก้ไขที่เฉพาะเจาะจงกับปัญหาที่เฉพาะเจาะจง และการนำหลักการไปใช้ในคำถามตามบริบทที่ซับซ้อน" },
+                    improvements: { en: "Focus on the 'why' behind each solution. Why is 'compromising' the best solution for 'different personalities'?", th: "มุ่งเน้นไปที่ 'เหตุผล' เบื้องหลังแต่ละวิธีแก้ปัญหา ทำไม 'การประนีประนอม' จึงเป็นทางออกที่ดีที่สุดสำหรับ 'บุคลิกที่แตกต่างกัน'?" },
+                    guideline: { en: "You have a solid foundation. Re-read the slides on specific conflict scenarios (16-18) and use the simulation to see cause and effect in action. This will help with the contextual questions.", th: "คุณมีพื้นฐานที่มั่นคง อ่านสไลด์เกี่ยวกับสถานการณ์ความขัดแย้งที่เฉพาะเจาะจงอีกครั้ง (16-18) และใช้การจำลองเพื่อดูเหตุและผลในการปฏิบัติ ซึ่งจะช่วยในเรื่องคำถามตามบริบท" }
+                };
+            } else {
+                feedback = {
+                    strengths: { en: "You have begun to identify what makes a family relationship and that conflicts are a normal part of life.", th: "คุณได้เริ่มระบุสิ่งที่ทำให้เกิดสัมพันธภาพในครอบครัวและยอมรับว่าความขัดแย้งเป็นส่วนหนึ่งของชีวิต" },
+                    weaknesses: { en: "Difficulty in recalling the specific principles for building relationships and the recommended strategies for solving conflicts.", th: "มีปัญหาในการจดจำหลักการเฉพาะสำหรับการสร้างสัมพันธภาพและกลยุทธ์ที่แนะนำสำหรับการแก้ไขความขัดแย้ง" },
+                    improvements: { en: "Memorize the key principles from the diagrams on slides 3, 4, and 6. These are the core building blocks of the unit.", th: "จดจำหลักการสำคัญจากแผนภาพในสไลด์ที่ 3, 4 และ 6 ซึ่งเป็นส่วนประกอบหลักของหน่วยนี้" },
+                    guideline: { en: "Let's start fresh. Go through the presentation slowly, one slide at a time. After each slide, try to explain the main idea in your own words before moving on. Don't be afraid to ask for help!", th: "มาเริ่มกันใหม่ ทบทวนการนำเสนออย่างช้าๆ ทีละสไลด์ หลังจากแต่ละสไลด์ ลองอธิบายแนวคิดหลักด้วยคำพูดของคุณเองก่อนที่จะไปต่อ อย่ากลัวที่จะขอความช่วยเหลือ!" }
+                };
+            }
+            return feedback;
+        }
+
+        function showReportModal() {
+            const {strengths, weaknesses, improvements, guideline} = generateFeedback();
+            modalContentArea.innerHTML = `
+                <span class="close-btn" onclick="reportModal.style.display='none'">&times;</span>
+                <div id="report-to-print">
+                    <h2 class="text-2xl font-bold mb-4" data-en="Grading Report" data-th="รายงานผลการประเมิน">Grading Report</h2>
+                    <h3 class="text-xl font-bold mb-2" data-en="Student Details" data-th="ข้อมูลนักเรียน">Student Details</h3>
+                    <p><strong>Name:</strong> ${document.getElementById('studentName').value || 'N/A'}</p>
+                    <p><strong>Number:</strong> ${document.getElementById('studentNumber').value || 'N/A'}</p>
+                    <p><strong>Grade:</strong> ${document.getElementById('studentGrade').value || 'N/A'}</p>
+                    <hr class="my-4">
+                    <h3 class="text-xl font-bold mb-2" data-en="Quiz Score" data-th="คะแนนแบบทดสอบ">Quiz Score</h3>
+                    <p class="text-2xl font-bold">${quizScore} / 20</p>
+                    <hr class="my-4">
+                    <h3 class="text-xl font-bold mb-2" data-en="Strengths 💪" data-th="จุดแข็ง 💪">Strengths 💪</h3><p>${strengths[language]}</p>
+                    <hr class="my-4">
+                    <h3 class="text-xl font-bold mb-2" data-en="Weaknesses 🧐" data-th="จุดอ่อน 🧐">Weaknesses 🧐</h3><p>${weaknesses[language]}</p>
+                    <hr class="my-4">
+                    <h3 class="text-xl font-bold mb-2" data-en="Areas for Improvement 📈" data-th="ส่วนที่ต้องปรับปรุง 📈">Areas for Improvement 📈</h3><p>${improvements[language]}</p>
+                    <hr class="my-4">
+                    <h3 class="text-xl font-bold mb-2" data-en="Customized Study Guideline 📚" data-th="แนวทางการเรียนรู้ที่ปรับให้เหมาะสม 📚">Customized Study Guideline 📚</h3><p>${guideline[language]}</p>
+                </div>
+                <div class="mt-6 flex justify-end gap-4">
+                    <button id="downloadWord" onclick="downloadAsDoc()" class="btn bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg" data-en="Download Word" data-th="ดาวน์โหลด Word">Download Word</button>
+                    <button id="downloadSheet" onclick="downloadAsSheet()" class="btn bg-teal-600 hover:bg-teal-700 text-white font-bold py-2 px-4 rounded-lg" data-en="Download Sheet" data-th="ดาวน์โหลด Sheet">Download Sheet</button>
+                </div>`;
+            reportModal.style.display = 'flex';
+            applyLanguage();
+        }
+
+        function downloadAsDoc() {
+            const content = document.getElementById('report-to-print').innerText;
+            const studentName = document.getElementById('studentName').value || 'student';
+            const blob = new Blob([content], { type: 'application/msword' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `Family_Relationships_Report_${studentName}.doc`;
+            link.click();
+        }
+
+        function downloadAsSheet() {
+            const {strengths, weaknesses, improvements} = generateFeedback();
+            let csvContent = "data:text/csv;charset=utf-8,";
+            csvContent += "Category,Details\r\n";
+            csvContent += `Student Name,${document.getElementById('studentName').value || 'N/A'}\r\n`;
+            csvContent += `Student Number,${document.getElementById('studentNumber').value || 'N/A'}\r\n`;
+            csvContent += `Grade,${document.getElementById('studentGrade').value || 'N/A'}\r\n`;
+            csvContent += `Quiz Score,"${quizScore} / 20"\r\n`;
+            csvContent += `Strengths,"${strengths[language].replace(/"/g, '""')}"\r\n`;
+            csvContent += `Weaknesses,"${weaknesses[language].replace(/"/g, '""')}"\r\n`;
+            csvContent += `Areas for Improvement,"${improvements[language].replace(/"/g, '""')}"\r\n`;
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement("a");
+            link.setAttribute("href", encodedUri);
+            link.setAttribute("download", `Family_Relationships_Report_${document.getElementById('studentName').value || 'student'}.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // --- INITIALIZATION ---
+        prevBtn.addEventListener('click', () => navigate(-1));
+        nextBtn.addEventListener('click', () => navigate(1));
+        languageToggle.addEventListener('change', (e) => { language = e.target.value; render(); });
+        reportModal.addEventListener('click', (event) => { if (event.target == reportModal) { reportModal.style.display = "none"; } });
+        
+        render(); // Initial render
+    </script>
+</body>
+</html>
+ 
